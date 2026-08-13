@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relógio Digital</title>
+</head>
+
+<body>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+
+            padding: 45px 70px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.4);
+
+            backdrop-filter: blur(10px);
+        }
+
+        .titulo {
+            font-size: 16px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+
+            color: #cbd5e1;
+
+            margin-bottom: 18px;
+        }
+
+        #display {
+            font-size: 60px;
+            font-weight: 600;
+            letter-spacing: 5px;
+
+            color: #f8fafc;
+
+            text-shadow:
+                0 0 15px rgba(255, 255, 255, 0.15);
+        }
+
+        .linha {
+            width: 60px;
+            height: 3px;
+
+            margin: 20px auto 0;
+
+            background: #94a3b8;
+
+            border-radius: 10px;
+        }
+    </style>
+
+    <div class="container">
+
+        <div class="titulo">
+            Horário atual
+        </div>
+
+        <div id="display"></div>
+
+        <div class="linha"></div>
+
+    </div>
+
+    <script>
+
+        function relogio() {
+
+            let agora = new Date();
+
+            // Obtém somente a hora atual
+            let hora = agora.getHours();
+            let minuto = String(agora.getMinutes()).padStart(2, '0');
+            let segundo = String(agora.getSeconds()).padStart(2, '0');
+
+            relogioCompleto = `${hora} : ${minuto} : ${segundo}`;
+
+            document.getElementById('display').textContent = relogioCompleto;
+        }
+
+        relogio();
+
+        setInterval(relogio, 1000);
+
+    </script>
+
+</body>
+
+</html>
